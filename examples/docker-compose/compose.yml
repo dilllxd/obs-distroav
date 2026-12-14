@@ -1,0 +1,25 @@
+services:
+  obs:
+    image: ghcr.io/singularitypotato/obs-distroav:latest
+    container_name: obs-distroav
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      PUID: ${PUID:-99}
+      PGID: ${PGID:-100}
+      VIDEO_GID: ${VIDEO_GID:-44}
+      RENDER_GID: ${RENDER_GID:-109}
+      FIX_CONFIG_PERMISSIONS: ${FIX_CONFIG_PERMISSIONS:-1}
+      VNC_PASSWORD: ${VNC_PASSWORD:-}
+      RESOLUTION: ${RESOLUTION:-1920x1080}
+      DEBUG: ${DEBUG:-0}
+    volumes:
+      - ${OBS_CONFIG_PATH:-./obs-config}:/config
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x obs >/dev/null && curl -fsS http://127.0.0.1:6081/vnc.html >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 45s

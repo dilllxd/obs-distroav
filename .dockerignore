@@ -1,0 +1,7 @@
+.git
+.github
+.env
+obs-config
+*.log
+*.zip
+*.deb
