@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>OBS DistroAV (Multi-GPU)</Name>
+  <Repository>ghcr.io/singularitypotato/obs-distroav:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/SingularityPotato/obs-distroav/issues</Support>
+  <Project>https://github.com/SingularityPotato/obs-distroav</Project>
+  <Overview>OBS Studio 32+ with Aitum Stream Suite, DistroAV, NDI 6, LXQt/noVNC, and optional Intel/AMD/NVIDIA multi-GPU support.</Overview>
+  <Category>MediaApp:Video</Category>
+  <WebUI>http://[IP]:6081/vnc.html</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/SingularityPotato/obs-distroav/main/templates/obs-distroav.xml</TemplateURL>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="OBS Configuration" Target="/config" Default="/mnt/user/appdata/obs-distroav" Mode="rw" Description="Persistent OBS profiles, scenes, and settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/obs-distroav</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Container OBS user ID. Unraid commonly uses 99 (nobody)." Type="Variable" Display="always" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Container OBS primary group ID. Unraid commonly uses 100 (users)." Type="Variable" Display="always" Required="true" Mask="false">100</Config>
+  <Config Name="Video device group ID" Target="VIDEO_GID" Default="44" Mode="" Description="Set to the host GID that owns /dev/dri/card* when using Intel or AMD. Check with stat -c '%g %n' /dev/dri/card*." Type="Variable" Display="advanced" Required="false" Mask="false">44</Config>
+  <Config Name="Render device group ID" Target="RENDER_GID" Default="109" Mode="" Description="Set to the host GID that owns /dev/dri/renderD* when using Intel or AMD. Check with stat -c '%g %n' /dev/dri/renderD*." Type="Variable" Display="advanced" Required="false" Mask="false">109</Config>
+  <Config Name="Fix appdata permissions" Target="FIX_CONFIG_PERMISSIONS" Default="1" Mode="" Description="Recursively set /config ownership to PUID:PGID at startup (1=yes, 0=no)." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+  <Config Name="VNC password" Target="VNC_PASSWORD" Default="" Mode="" Description="Set a password for VNC/noVNC. Do not expose unauthenticated VNC to untrusted networks." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Desktop resolution" Target="RESOLUTION" Default="1920x1080" Mode="" Description="Virtual desktop resolution." Type="Variable" Display="advanced" Required="false" Mask="false">1920x1080</Config>
+  <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="NVIDIA GPU selection when NVIDIA Container Toolkit is enabled. Use all or a GPU UUID." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
+  <Config Name="NVIDIA driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,video,utility,graphics,display" Mode="" Description="NVIDIA driver capabilities exposed by the host runtime." Type="Variable" Display="advanced" Required="false" Mask="false">compute,video,utility,graphics,display</Config>
+  <Config Name="Debug logging" Target="DEBUG" Default="0" Mode="" Description="Enable verbose startup diagnostics (1=yes, 0=no)." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Intel/AMD GPU devices" Target="/dev/dri" Default="/dev/dri" Mode="rw" Description="Pass through Intel/AMD graphics devices. Keep for Intel+NVIDIA systems; remove only on NVIDIA-only systems with no /dev/dri." Type="Device" Display="always" Required="false" Mask="false">/dev/dri</Config>
+</Container>

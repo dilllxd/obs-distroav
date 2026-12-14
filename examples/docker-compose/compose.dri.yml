@@ -1,0 +1,9 @@
+# Add this file when passing Intel and/or AMD render devices into the container.
+# It can be combined with compose.nvidia.yml for mixed-vendor multi-GPU systems.
+services:
+  obs:
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-109}"

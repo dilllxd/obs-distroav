@@ -1,0 +1,4 @@
+.env
+obs-config/
+*.log
+docker-compose.override.yml

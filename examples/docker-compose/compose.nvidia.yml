@@ -1,0 +1,14 @@
+# Add this file when passing NVIDIA GPUs through NVIDIA Container Toolkit.
+# Combine with compose.dri.yml to expose Intel/AMD /dev/dri devices at the same time.
+services:
+  obs:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: ${NVIDIA_DRIVER_CAPABILITIES:-compute,video,utility,graphics,display}
